@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# Файлы IDE
+.vscode/
+.idea/
+
+# Локальные данные
+weather_cache.json
+weather.db
