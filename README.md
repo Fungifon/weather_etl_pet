@@ -14,13 +14,14 @@
 
 ```
 weather_etl/
-  config.py      # пути, пресеты городов, дефолты
+  config.py      # пути, URL, дефолты
   cache.py       # JSON-кэш последнего успешного ответа API
   extract.py     # HTTP + retry + fallback на кэш
   transform.py   # нормализация daily-блока в DataFrame
   db.py          # схема SQLite и upsert по городу
   analytics.py   # summary и trend-отчёты
   cli.py         # точка входа и argparse
+  geocode.py     # поиск координат по названию города
 tests/
 ```
 
@@ -31,12 +32,13 @@ python -m venv .venv
 .venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 
-python -m weather_etl --city moscow --days 10
-python -m weather_etl --city spb --days 7
-python -m weather_etl --report-only --city moscow   # только отчёты из БД
+python -m weather_etl --city Москва --days 10
+python -m weather_etl --city Казань --days 7
+python -m weather_etl --report-only --city Москва   # только отчёты из БД
+'--days' задаёт количество прошедших дней запроса; фактическое число строк зависит от ответа API
 ```
 
-Доступные пресеты: `moscow`, `spb`, `london`.
+Город вводится произвольно (--city Казань): координаты ищет геокодинг Open-Meteo, имя приводится к каноническому виду API. В режиме --report-only имя должно совпадать с сохранённым в базе.
 
 ## Что делает пайплайн
 
